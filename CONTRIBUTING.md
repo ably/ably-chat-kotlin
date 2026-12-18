@@ -163,16 +163,16 @@ To publish and release to Maven Central, run:
 
 ## Documentation
 
-The source of truth for documentation for the Ably Chat SDKs can be found on the [Ably Docs repository](https://github.com/ably/docs) and is deployed at https://ably.com/docs.
+The source of truth for documentation for the Ably Chat SDKs is `apps/docs` in ably/website, a private repository (Ably staff only), and is deployed at https://ably.com/docs.
 
 ## Validate website doc snippets
 
-To validate that the web documentation code snippets are accurate and up-to-date with the SDK source code, run the following prompt against a locally cloned copy of the [ably/docs](https://github.com/ably/docs) repository and this SDK repository.
+To validate that the web documentation code snippets are accurate and up-to-date with the SDK source code, run the following prompt against a local clone of ably/website, the private repository that holds the docs source in `apps/docs` (Ably staff only), and this SDK repository.
 
 > [!IMPORTANT]
 > This prompt should be run with the most powerful LLM available to you (e.g. Claude Opus, GPT-5, etc.) for the best results.
 
-Replace `{DOCS_PATH}` with the path to your local clone of the [ably/docs](https://github.com/ably/docs) repository and `{SDK_PATH}` with the path to your local clone of the [ably-chat-kotlin](https://github.com/ably/ably-chat-kotlin) SDK repository. Ensure both the local `ably/docs` and `ably-chat-kotlin` repositories are on the `main` branch and in sync with the remote.
+Replace `{DOCS_PATH}` with the path to `apps/docs` in your local clone of ably/website and `{SDK_PATH}` with the path to your local clone of the [ably-chat-kotlin](https://github.com/ably/ably-chat-kotlin) SDK repository. Ensure both the local `ably/website` and `ably-chat-kotlin` repositories are on the `main` branch and in sync with the remote.
 
 ```text
 Verify all `kotlin` and `android` annotated code snippets in `.mdx` files located at `{DOCS_PATH}/src/pages/docs/chat` against the `ably-chat-kotlin` source code repository at `{SDK_PATH}`.
@@ -232,12 +232,12 @@ This library uses [semantic versioning](http://semver.org/). For each release, t
     - Also ensure that the "Full Changelog" link points to the new version tag instead of the `HEAD`.
 
 4. Commit [CHANGELOG](./CHANGELOG.md)
-5. If you’ve deprecated any public methods or properties, made changes to public interfaces, or are uncertain about the impact of your updates, run the [Validate website doc snippets](#validate-website-doc-snippets) task locally. This will verify that the `kotlin` or `android` code snippets in the web documentation (https://github.com/ably/docs) are accurate and aligned with the current SDK source. Review the generated report and address any issues it identifies.
-6. Create a PR on the [website docs](https://github.com/ably/docs) that updates the SDK version in the setup/installation guide. Additionally, include fixes for any documentation issues identified in the previous step. Even if there are no public API changes, a PR must still be created to update the SDK version.
+5. If you’ve deprecated any public methods or properties, made changes to public interfaces, or are uncertain about the impact of your updates, run the [Validate website doc snippets](#validate-website-doc-snippets) task locally. This will verify that the `kotlin` or `android` code snippets in the web documentation (`apps/docs` in ably/website) are accurate and aligned with the current SDK source. Review the generated report and address any issues it identifies.
+6. Create a PR in ably/website, under `apps/docs`, that updates the SDK version in the setup/installation guide. Additionally, include fixes for any documentation issues identified in the previous step. Even if there are no public API changes, a PR must still be created to update the SDK version.
 7. Make a PR against `main`
 8. Once the PR is approved, merge it into `main`
 9. Add a tag to the new `main` head commit and push to origin such as `git tag v1.2.4 && git push origin v1.2.4`
 10. Visit [https://github.com/ably/ably-chat-kotlin/tags](https://github.com/ably/ably-chat-kotlin/tags) and add release notes for the release including links to the changelog entry.
 11. Use the [GitHub action](https://github.com/ably/ably-chat-kotlin/actions/workflows/release.yaml) to publish the release. Run the workflow on the release tag created in Step 9.
-12. Merge any [website docs](https://github.com/ably/docs) PRs related to the changes created in Step 6.
+12. Merge any docs PRs in ably/website related to the changes created in Step 6.
 13. Create the entry on the [Ably Changelog](https://changelog.ably.com/) (via [headwayapp](https://headwayapp.co/))
